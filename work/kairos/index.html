@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://dharandatta.com/work/kairos/">
+<title>Kairos, permission-aware context and cache for coding agents. Dharan Datta</title><meta name="description" content="Permission-aware context and cache for coding agents. Everyone wants to cache what an agent reads, because building it again costs time. But two people can ask the same question and be allowed different answers. Can they share a cache without sharing secrets?"><meta name="theme-color" content="#1a0e0b">
+<meta property="og:title" content="Kairos: Permission-aware context and cache for coding agents"><meta property="og:description" content="It needs to know how your team works."><meta property="og:image" content="https://dharandatta.com/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts.css?v=26"><link rel="stylesheet" href="../work.css?v=13">
+<link rel="preload" as="image" href="../../film/05.webp?v=9" media="(min-width:701px)">
+</head>
+<body data-work="kairos" style="--bg:#1a0e0b;--pos:40% 70%;--zoom:12% 62%;--im:url(../film/05.webp?v=9);--ims:url(../film/05-s.webp?v=9)">
+<a class="skip" href="#story">Skip to the story</a>
+<header class="bar"><a href="../../#kairos">Back to the night</a><nav aria-label="Projects"><ul class="stones"><li><a href="../aegis/">Aegis</a></li><li class=here><a href="../kairos/" aria-current=page>Kairos</a></li><li><a href="../techne/">Techne</a></li><li><a href="../arvo/">ARVO</a></li><li><a href="../voiceops/">VoiceOps</a></li></ul></nav></header>
+<main>
+<section class="hero"><div class="pic"></div><div class="in"><h1>Kairos</h1><p class="kind">Permission-aware context and cache for coding agents</p><p class="lead">It needs to know how your team works.</p></div></section>
+<section class="saw" id="story"><p class="gist">The wall is what your team knows. He can only reach the jars that are his.</p><p>Why did you pick that database? Who approves a release? Your team knows. The agent doesn’t. Kairos hands it the notes that fit the job, and only the ones its user is allowed to read.</p><p class="acts"><a href="#try">Try to break it</a><a href="https://github.com/Dharan1729/kairos">Code</a><a href="https://github.com/Dharan1729/kairos/blob/main/docs/benchmarks.md">Results</a></p></section>
+<section class="ask"><div><h2>The question</h2><p>Everyone wants to cache what an agent reads, because building it again costs time. But two people can ask the same question and be allowed different answers. Can they share a cache without sharing secrets?</p></div><div><h2>The idea</h2><p>Make the reader part of the cache key. Two requests can only meet in the cache if they come from people who may read the same things, in the same version.</p></div></section>
+<section class="how"><h2>How it works</h2><ol><li>Identity comes from the caller’s key, never from the request.</li><li>That sets the scope: company, team, project, personal, session.</li><li>Kairos searches inside that scope, ranks by similarity to the task, and fills a token budget.</li><li>The result is cached under the reader’s scope and the version of every note in it.</li><li>Before a cached result is reused, each note is checked again.</li></ol></section>
+<section class="try" id="try"><div class="pic2"></div><div class="in"><h2>Try to break it.</h2><p class="fine">Six invented notes and two people. Choose whose key the agent holds, then have the request claim to be someone else.</p><div class="rig"><noscript><p>This part needs JavaScript. The story carries on below.</p></noscript></div></div></section>
+<section class="tests"><h2>The experiments</h2><ul><li><h3>Leaks</h3><p>Nine hostile requests sent after a colleague had filled the cache. None got a note it shouldn’t.</p></li><li><h3>Selection</h3><p>40 queries against four other methods. In 200 tokens, Kairos kept 87% of what the task needed. Pasting the notes in order kept 18%.</p></li><li><h3>Scope</h3><p>Searching the whole company picked up 162 out-of-bounds notes. Kairos picked up none.</p></li><li><h3>Cache threshold</h3><p>At a similarity of 0.75, 8 of 28 cache hits gave different notes from a fresh search. At 0.90, none did.</p></li></ul></section>
+<section class="chg"><h2>What I found</h2><p>Scope matters more than ranking. A cleverer ranker did no better than plain similarity. Deciding what a person may read, before searching, is what stopped the leaks.</p></section>
+<section class="proof"><p class="wont"><i>Good to know</i> Kairos can’t tell whether an approved note is true. Everything here was measured on a simulated company, on one laptop.</p><p class="fine"><a href="https://github.com/Dharan1729/kairos">Read the code</a> <a href="https://github.com/Dharan1729/kairos/blob/main/docs/benchmarks.md">See every result</a></p></section>
+<section class="five"><h2>The check never lives inside the thing it checks.</h2><ul><li><a href="../aegis/">Aegis</a> Fail-closed authorization</li><li class=here><a href="../kairos/" aria-current=page>Kairos</a> Permission-aware context and cache</li><li><a href="../techne/">Techne</a> A computation cache for LLMs</li><li><a href="../arvo/">ARVO</a> Satellite change detection</li><li><a href="../voiceops/">VoiceOps</a> Failure tracing for voice agents</li></ul></section>
+<a class="next" href="../techne/" style="--im:url(../film/06.webp?v=9);--ims:url(../film/06-s.webp?v=9);--pos:50% 52%"><span><small>Next: Techne</small>The same sum again, with new numbers.</span></a>
+</main>
+<script src="../work.js?v=13"></script>
+</body>
+</html>

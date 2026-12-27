@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://dharandatta.com/work/voiceops/">
+<title>VoiceOps, failure tracing for AI phone agents. Dharan Datta</title><meta name="description" content="Failure tracing for AI phone agents. The speech was recognized, the model replied, the record was saved. Every step reports success and the result is still wrong. Which step did it?"><meta name="theme-color" content="#060e11">
+<meta property="og:title" content="VoiceOps: Failure tracing for AI phone agents"><meta property="og:description" content="A customer calls. An agent picks up."><meta property="og:image" content="https://dharandatta.com/share.jpg">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../fonts.css?v=26"><link rel="stylesheet" href="../work.css?v=13">
+<link rel="preload" as="image" href="../../film/08.webp?v=9" media="(min-width:701px)">
+</head>
+<body data-work="voiceops" style="--bg:#060e11;--pos:64% 60%;--zoom:86% 88%;--im:url(../film/08.webp?v=9);--ims:url(../film/08-s.webp?v=9)">
+<a class="skip" href="#story">Skip to the story</a>
+<header class="bar"><a href="../../#voiceops">Back to the night</a><nav aria-label="Projects"><ul class="stones"><li><a href="../aegis/">Aegis</a></li><li><a href="../kairos/">Kairos</a></li><li><a href="../techne/">Techne</a></li><li><a href="../arvo/">ARVO</a></li><li class=here><a href="../voiceops/" aria-current=page>VoiceOps</a></li></ul></nav></header>
+<main>
+<section class="hero"><div class="pic"></div><div class="in"><h1>VoiceOps</h1><p class="kind">Failure tracing for AI phone agents</p><p class="lead">A customer calls. An agent picks up.</p></div></section>
+<section class="saw" id="story"><p class="gist">The rock is an ear. The flame sits where the detail first changed.</p><p>It’s polite. It repeats the time. It says the booking went through. In the morning, the time in the diary is wrong. VoiceOps finds where it changed.</p><p class="acts"><a href="#try">Try to break it</a><a href="../../#contact">Ask for a walk-through</a></p></section>
+<section class="ask"><div><h2>The question</h2><p>The speech was recognized, the model replied, the record was saved. Every step reports success and the result is still wrong. Which step did it?</p></div><div><h2>The idea</h2><p>Stop judging the call. Follow one detail through it, and find the first place it changes.</p></div></section>
+<section class="how"><h2>How it works</h2><ol><li>What the caller said</li><li>What the agent heard</li><li>What it read back</li><li>What it sent</li><li>What was saved</li></ol><div class="post"><p>We compare the same detail in all five. The first difference is where it broke, and that tells you who should fix it.</p></div></section>
+<section class="try" id="try"><div class="pic2"></div><div class="in"><h2>Try to break it.</h2><p class="fine">One invented call. Choose what goes wrong, and see where the detail first changes.</p><div class="rig"><noscript><p>This part needs JavaScript. The story carries on below.</p></noscript></div></div></section>
+<section class="tests"><h2>The experiments</h2><div class="pre"><p>Our test callers came with an answer sheet the analysis never saw, so we could tell a right verdict from one that only sounded right. Then it had to work on the same calls with no sheet at all.</p></div></section>
+<section class="chg"><h2>What we found</h2><p>If the agent mishears, every later step repeats the mistake and its own log looks perfect. A second listener built the same way makes the same mistake. So the recording has to be heard independently, and code gives the verdict.</p></section>
+<section class="proof"><p class="wont"><i>Good to know</i> If the caller says the wrong day, every step will agree on it. We built VoiceOps as a team, and the code is private.</p><p class="fine"><a href="../../#contact">Ask for a walk-through</a></p></section>
+<section class="five"><h2>The check never lives inside the thing it checks.</h2><ul><li><a href="../aegis/">Aegis</a> Fail-closed authorization</li><li><a href="../kairos/">Kairos</a> Permission-aware context and cache</li><li><a href="../techne/">Techne</a> A computation cache for LLMs</li><li><a href="../arvo/">ARVO</a> Satellite change detection</li><li class=here><a href="../voiceops/" aria-current=page>VoiceOps</a> Failure tracing for voice agents</li></ul></section>
+<a class="next" href="../../#contact" style="--im:url(../film/10.webp?v=9);--ims:url(../film/10-s.webp?v=9);--pos:60% 40%"><span><small>Get in touch</small>Morning. It held.</span></a>
+</main>
+<script src="../work.js?v=13"></script>
+</body>
+</html>
