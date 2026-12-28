@@ -69,8 +69,7 @@ h2,h3,.lead,.say,.saw p,.chg p{text-wrap:balance}
 
 .move dl{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin-top:3.6vw}.move dl div{display:block;margin:0;border-top:1px solid rgba(251,238,221,.28);padding-top:1.1em}.move dt,.wont i{font:italic 500 clamp(20px,1.6vw,32px)/1.2 Cormorant,serif;color:var(--fire)}.move dd{font:500 clamp(24px,2.05vw,42px)/1.18 Cormorant,serif;margin-top:.3em;max-width:17em;text-wrap:balance}
 .wont{font:500 clamp(24px,2.05vw,42px)/1.18 Cormorant,serif;max-width:22em;margin-bottom:9vh;text-wrap:balance}.wont i{display:block;margin-bottom:.3em}
-.five{padding:0 var(--pad) 15vh;display:grid;grid-template-columns:1fr 1fr;gap:5vw}.five h2{font-size:clamp(40px,4.6vw,98px)}.five ul{list-style:none}.five li{font:500 clamp(21px,1.75vw,36px)/1.2 Cormorant,serif;padding:.46em 0;border-top:1px solid rgba(251,238,221,.24)}.five a{display:inline-block;min-width:5.2em}.five .here a{text-decoration-color:var(--fire);color:#ffd9a0}
-@media(max-width:700px),(orientation:portrait){.move dl{grid-template-columns:1fr;gap:1.4em;margin-top:2em}.five{grid-template-columns:1fr;gap:1.4em;padding-bottom:11vh}.five a{min-width:0}}
+@media(max-width:700px),(orientation:portrait){.move dl{grid-template-columns:1fr;gap:1.4em;margin-top:2em}}
 
 /* v6 pages: moment, question, idea, mechanism, try, experiments, finding */
 .kind{font:500 clamp(21px,1.9vw,38px)/1.2 Cormorant,serif;color:#ffd9a8;margin:.85em 0 0 .06em}.hero .lead{margin-top:.55em}
@@ -80,11 +79,18 @@ h2,h3,.lead,.say,.saw p,.chg p{text-wrap:balance}
 .how{padding:20vh var(--pad) 12vh;display:grid;grid-template-columns:1fr 1.7fr;gap:0 5vw}.how>*{grid-column:2}.how h2{grid-column:1;grid-row:1/9}
 .how ol{list-style:none;counter-reset:s}.how li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;padding:1.05em 0;border-top:1px solid rgba(251,238,221,.26);max-width:40em}.how li::before{content:counter(s);font:500 1.35em/1.05 Cormorant,serif;color:var(--fire)}.how .post{margin-top:1.4em;max-width:36em}
 .tests{padding:12vh var(--pad) 0}.tests .pre{margin-top:1.8em;max-width:38em}.tests ul{list-style:none;margin-top:3vw}.tests li{display:grid;grid-template-columns:1fr 1.7fr;gap:5vw;padding:1.5em 0 1.6em;border-top:1px solid rgba(251,238,221,.28)}.tests li p{max-width:38em}
-.chg{padding-top:18vh}.wont{max-width:30em}.proof .fine a{margin-right:1.6em;display:inline-block;padding:.5em 0}.five h2{text-wrap:balance;max-width:11em}
+.chg{padding-top:18vh}.wont{max-width:30em}.proof .fine a{margin-right:1.6em;display:inline-block;padding:.5em 0}
 @media(max-width:700px),(orientation:portrait){.ask,.how,.tests li{grid-template-columns:1fr}.how>*,.how h2{grid-column:1;grid-row:auto}.ask{gap:3.4em;padding-top:13vh}.how{padding:14vh var(--pad) 6vh}.how ol,.how .pre{margin-top:1.3em}.how ol+.post{margin-top:1em}.tests{padding-top:9vh}.tests li{gap:.5em}.tests ul{margin-top:1.6em}.chg{padding-top:13vh}}
-.five li{display:flex;gap:.6em}.five li a{flex:0 0 5em;min-width:0;align-self:flex-start}
-@media(max-width:700px),(orientation:portrait){.kind{font-size:clamp(17px,4.6vw,38px)}.five li{font-size:clamp(17px,4.55vw,36px)}.five li a{flex-basis:4.5em}}
+@media(max-width:700px),(orientation:portrait){.kind{font-size:clamp(17px,4.6vw,38px)}}
 .gist{grid-column:1/-1;font-style:italic;color:#ffd9a8;font-size:clamp(25px,2.5vw,52px);line-height:1.18;max-width:23em!important;margin-bottom:.9em;text-wrap:balance}
 @media(max-width:700px),(orientation:portrait){.gist{font-size:clamp(24px,6.3vw,50px);margin-bottom:.5em}}
 .pic2{transition:filter 1.4s .5s,opacity 1.4s .5s}.try.dark .pic2{filter:brightness(.34) saturate(.35);opacity:.5}
 @media(max-width:700px){.pic{inset:0 0 30% 0!important;height:auto!important;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}.hero::after{background:linear-gradient(transparent 50%,rgba(14,7,5,.5) 63%,var(--bg) 92%)}body[data-work=aegis]{--pos:78% 62%!important}body[data-work=arvo]{--pos:92% 62%!important}body[data-work=voiceops]{--pos:88% 60%!important}body[data-work=techne]{--pos:68% 52%!important}.hero .lead{max-width:88vw}}
+
+/* one layout for every section: two columns, one rhythm, each thing said once */
+.saw{padding-top:15vh;align-items:start}.gist{grid-column:auto;margin:0;max-width:17em!important}.saw .acts{margin-top:1.1em}
+.ask{padding-top:15vh}.how{padding:15vh var(--pad) 10vh}.tests{padding-top:9vh}.ask.end{padding-bottom:17vh}
+.how ol,.how .pre,.how .post,.tests p{font-size:clamp(17px,1.3vw,25px)}.how li,.tests li p,.how .post,.how .pre{max-width:none}.how,.tests li{grid-template-columns:1fr 1fr}.how li:last-child,.tests li:last-child{border-bottom:1px solid rgba(251,238,221,.26)}
+.end .fine{margin-top:1.4em;font:400 clamp(16px,1.2vw,22px)/1.4 Jost,sans-serif}.end .fine a{display:inline-block;padding:.5em 0}
+@media(min-width:701px) and (orientation:landscape){.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 5vw}.ctl fieldset:not(:only-child) .o{flex-direction:column;align-items:flex-start;gap:0}.ctl fieldset:only-child{grid-column:1/-1}.ctl legend{color:#ffd9a8}.ctl .act{grid-column:1/-1}.path{margin-top:3em}}
+@media(max-width:700px),(orientation:portrait){.saw,.ask{padding-top:11vh}.gist{max-width:none!important}.how{grid-template-columns:1fr;padding:11vh var(--pad) 5vh}.tests li{grid-template-columns:1fr}.tests{padding-top:7vh}.ask.end{padding-bottom:12vh}}

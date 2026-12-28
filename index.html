@@ -6,12 +6,12 @@
 <title>Dharan Datta, AI engineer in Hyderabad</title>
 <link rel="canonical" href="https://dharandatta.com/">
 <meta name="theme-color" content="#5d3f3b">
-<link rel="preload" as="image" href="film/01.webp?v=9" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="film/01.webp?v=10" media="(min-width:701px)" fetchpriority="high">
 <meta name="description" content="Dharan Datta, AI engineer in Hyderabad. I design the control layer for AI agents: fail-closed authorization, permission-aware context, a computation cache for LLMs, and failure tracing.">
 <meta property="og:title" content="Dharan Datta"><meta property="og:description" content="I design the control layer for AI agents."><meta property="og:type" content="website"><meta property="og:url" content="https://dharandatta.com/"><meta property="og:image" content="https://dharandatta.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three balanced granite boulders over a still lake at sunset, with the name Dharan Datta"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css?v=26">
-<link rel="stylesheet" href="site.css?v=39">
+<link rel="stylesheet" href="site.css?v=45">
 <noscript><style>.film{height:auto}.stage{position:fixed;inset:0;width:100%;background-image:linear-gradient(rgba(18,13,10,.6),rgba(18,13,10,.6)),url(film/01-s.webp)}.beat{position:relative;inset:auto;opacity:1;padding:9vh 3.4vw!important;width:auto!important}.beat *{position:static!important;opacity:1!important}.guide,.aside,.cue{display:none!important}.contact{color:inherit}#work,#about,#contact,#aegis,#kairos,#techne,#arvo,#voiceops{display:none}</style></noscript>
 </head>
 <body>
@@ -19,64 +19,57 @@
 <header class="bar"><a href="#top">Dharan Datta</a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main id="top" class="film">
   <div class="stage"><canvas aria-hidden="true"></canvas></div>
-  <section class="beat title" data-in="-1" data-out=".62">
+  <section class="beat title" data-in="-1" data-out=".5">
     <h1><span>Dharan</span> <span>Datta</span></h1>
     <p class="role">AI engineer, Hyderabad</p>
     <div class="low"><p class="say">I design the control layer<br>for AI agents.</p><p class="note">What they’re authorized to do, what they’re allowed to know, and how you verify what they did.</p></div>
     <div class="guide host"><div class="mv"><div class="me">
       <img class="sit" src="film/sit.webp?v=2" width="999" height="1728" alt="Dharan as an animated character, sitting on a boulder and waving hello"><img class="lid" src="film/blink.webp?v=1" alt=""><img class="hand" src="film/arm.webp?v=1" alt=""><img class="hi" src="film/hello.webp?v=2" alt="">
     </div></div></div>
-    <p class="aside"><span>Stay for the night.<br>I’ll show you.</span></p>
+    <p class="aside"><span>Come on in.<br>I’ll show you around.</span></p>
     <p class="cue" aria-hidden="true">Scroll to walk in</p>
   </section>
-  <section class="beat words" data-in=".88" data-out="1.92">
-    <ul>
-      <li><b lang="la">terra</b><i>Latin</i></li><li><b lang="mi">whenua</b><i>Māori</i></li><li><b lang="he" class="he">אדמה</b><i>Hebrew</i></li>
-      <li><b lang="tw">asase</b><i>Twi</i></li><li><b lang="zh" class="zh">地</b><i>Chinese</i></li><li><b lang="te" class="te">భూమి</b><i>Telugu</i></li>
-    </ul>
-    <div class="low"><p class="say">Six words for earth.</p><p class="note">Whatever you call it, everything above assumes it holds.</p></div>
-  </section>
-  <section class="beat sanskrit" data-in="2.2" data-out="3.3">
+  <section class="beat sanskrit" data-in=".86" data-say="1.24" data-out="2.3">
     <p class="glyph" lang="sa">धरण</p>
     <div class="cap"><p class="say">My name means<br>holding up.</p><p class="note">Dharan, from Sanskrit.</p></div>
   </section>
-  <section class="beat rock" data-in="3.7" data-out="4.75">
-    <div class="cap"><p class="say">Nobody stays up<br>to watch these rocks.</p><p class="note">Hyderabad’s granite is about 2.5&nbsp;billion years old. Everything you see here depends on a contact point you don’t.</p></div>
+  <section class="beat rock" data-in="2.7" data-out="3.75">
+    <div class="cap"><p class="say">Something underneath<br>is holding all of this.</p><p class="note">You’d only notice if it gave way.</p></div>
   </section>
-  <section class="beat build" data-in="4.95" data-out="5.86">
-    <p class="say">Agents now run<br>unattended.</p><p class="note">They move money, read internal data and answer customers. A model shouldn’t authorize, remember and audit itself. Those belong in separate systems. I&nbsp;design them, build them and try to break them.</p>
+  <section class="beat build" data-in="3.95" data-out="4.86">
+    <p class="say">AI agents need<br>that too.</p><p class="note">They now move money, read internal data and answer customers, often unattended. A model shouldn’t authorize, remember and audit itself. Those belong in separate systems. I&nbsp;design them, build them and try to break them.</p>
   </section>
-  <section class="beat place left" data-in="6.1" data-out="7.45">
+  <section class="beat place left" data-in="5.1" data-out="6.45">
     <h2>Aegis</h2><p class="kind">Fail-closed authorization for AI agents</p><p class="say">If the lamp goes out,<br>nobody passes.</p>
     <p class="note">Aegis is the gate every agent request goes through: two verified identities, one Cedar policy, a median decision in 4.6&nbsp;ms. When a dependency goes down, it stays shut: 200 of 200 requests denied across five outages.<span class="proof">19 of 19 attacks refused. Hash-chained audit log.</span><span class="go"><a href="work/aegis/">How I built it</a><a href="https://github.com/Dharan1729/aegis">The code</a></span></p>
   </section>
-  <section class="beat place right" data-in="7.85" data-out="9.05">
+  <section class="beat place right" data-in="6.85" data-out="8.05">
     <h2>Kairos</h2><p class="kind">Permission-aware context and cache</p><p class="say">He can only reach<br>his own jars.</p>
     <p class="note">The wall is what a company knows. Kairos scopes it to the reader before it ranks anything, and makes the reader part of the cache key. One person’s cached context isn’t served to another.<span class="proof">9 cache attacks, none got through. 87% recall in 200 tokens.</span><span class="go"><a href="work/kairos/">How I built it</a><a href="https://github.com/Dharan1729/kairos">The code</a></span></p>
   </section>
-  <section class="beat place left top" data-in="9.4" data-out="10.65">
+  <section class="beat place left top" data-in="8.4" data-out="9.65">
     <h2>Techne</h2><p class="kind">A computation cache for LLMs</p><p class="say">The steps stay.<br>The climbers change.</p>
     <p class="note">The steps are the operation, the climbers are the numbers. Semantic caches reuse answers, and that breaks when the numbers change. Techne caches the operation, after five agreements on different inputs.<span class="proof">86 answered, 0 wrong, where a loose semantic cache got 8 of 8 wrong. 20 logged experiments.</span><span class="go"><a href="work/techne/">How I built it</a><a href="https://github.com/Dharan1729/techne-ai-computation-cache">The code</a></span></p>
   </section>
-  <section class="beat place left top" data-in="11.0" data-out="12.3">
+  <section class="beat place left top" data-in="10" data-out="11.3">
     <h2>ARVO</h2><p class="kind">Satellite change detection for Hyderabad’s lakes</p><p class="say">Rain turns soil green.<br>Concrete stays grey.</p>
     <p class="note">In the dry season, both look alike from orbit. ARVO combines optical and radar imagery and uses the monsoon as its confirmation test. Detection is automated. Judgment stays with an officer.<span class="proof">571 lakes. 0.670 overlap with a reference map on unseen areas, against 0.500 for the baseline. The lake shown here is an illustration.</span><span class="go"><a href="work/arvo/">How I built it</a><a href="https://github.com/Dharan1729/ARVO">The code</a></span></p>
   </section>
-  <section class="beat place left top" data-in="12.85" data-out="14.0">
+  <section class="beat place left top" data-in="11.85" data-out="13">
     <h2>VoiceOps</h2><p class="kind">Failure tracing for AI phone agents</p><p class="say">An ear for<br>the first wrong word.</p>
     <p class="note">Every step succeeded, and the booking is still wrong. VoiceOps traces one field through five stages, from speech to stored record, and attributes the failure to the first point where it diverges.<span class="proof">Tested against answer sheets it never saw. Built with a team, private code.</span><span class="go"><a href="work/voiceops/">How we built it</a></span></p>
   </section>
-  <section class="beat sum" data-in="14.4" data-out="15.4">
-    <h2><small>12:30 am</small>The check never lives<br>inside the thing<br>it checks.</h2>
+  <section class="beat sum" data-in="13.4" data-out="14.4">
+    <h2>The check never lives<br>inside the thing<br>it checks.</h2>
     <p class="note">That’s the one design rule across all five. The rest was trade-offs: latency for an audit trail, coverage for correctness, speed for evidence.</p>
     <ul><li><a href="work/aegis/">Aegis</a> Fail-closed authorization</li><li><a href="work/kairos/">Kairos</a> Permission-aware context and cache</li><li><a href="work/techne/">Techne</a> A computation cache for LLMs</li><li><a href="work/arvo/">ARVO</a> Satellite change detection</li><li><a href="work/voiceops/">VoiceOps</a> Failure tracing for voice agents</li></ul>
   </section>
-  <section class="beat about" data-in="15.75" data-out="16.8">
-    <p class="say">This is the part<br>I enjoy.</p>
-    <p class="note">Trust boundaries, failure modes, the cost of being wrong. The load-bearing work that never shows up in a demo.</p>
+  <section class="beat about" data-in="14.75" data-out="15.8">
+    <p class="say">Everyone looks up.<br>I check underneath.</p>
+    <p class="note">People see what an agent can do. I work on what keeps it standing: where trust ends, how it fails, and what a wrong answer costs. That work never shows up in a demo. It’s the part I enjoy most.</p>
   </section>
-  <section class="beat career" data-in="17.3" data-out="18.9">
-    <p class="hour">2:15 am</p><p class="say">From perception<br>to permission.</p>
+  <section class="beat career" data-in="16.3" data-out="17.9">
+    <p class="say">From perception<br>to permission.</p>
     <p class="note">I started with models that see, moved to models that retrieve, and now work on models that act.</p>
     <ol reversed>
       <li><b>Cornerstone OnDemand</b><i>AI Engineer, 2026 to now</i><span>AI that acts inside large companies, and its permissions.</span></li>
@@ -85,14 +78,14 @@
       <li><b>Intel</b><i>Computer Vision Intern, 2023</i><span>A prototype that spots riders without helmets and reads number plates.</span></li>
     </ol>
   </section>
-  <section class="beat contact" data-in="19.9" data-out="99">
-    <p class="hour">6:10 am</p><p class="say">Morning.<br>It held.</p>
+  <section class="beat contact" data-in="18.3" data-out="99">
+    <p class="say">Let’s build something<br>that holds.</p>
     <p class="note"><span class="ask">If you’re putting agents into production, or building the team that will, I’d like to talk.</span><a href="mailto:dharandatta1100@gmail.com">dharandatta1100@gmail.com</a><a href="https://www.linkedin.com/in/dharan-datta">LinkedIn</a><a href="https://github.com/Dharan1729">GitHub</a></p>
     <div class="guide wave"><div class="mv"><img data-src="film/wave.webp?v=26" width="810" height="1300" alt="Dharan as an animated character, waving goodbye" decoding="async"></div></div>
-    <p class="aside">Go on, get some sleep.</p>
+    <p class="aside">Thanks for walking in.</p>
   </section>
   <span id="work"></span><span id="aegis"></span><span id="kairos"></span><span id="techne"></span><span id="arvo"></span><span id="voiceops"></span><span id="about"></span><span id="contact"></span>
 </main>
-<script src="film.js?v=34"></script>
+<script src="film.js?v=37"></script>
 </body>
 </html>
