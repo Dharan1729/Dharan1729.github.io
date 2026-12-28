@@ -5,11 +5,11 @@ d.documentElement.classList.add('js');
 const off=t=>[t||'','off'];
 const X={
 aegis:{names:['Identity','Policy','Approval','Log','Tool'],
- ctl:[['who','Whose login the agent carries',['Analyst','Junior analyst','Manager','Thief with a manager’s login']],['act','The tool call',['Query payroll','Transfer a small amount','Transfer a large amount']],['cut','Take offline',['Nothing','Policy engine','Approval service','Log database','Aegis itself']]],
+ ctl:[['who','Whose login the agent carries',['Analyst','Junior analyst','Manager']],['act','The tool call',['Query payroll','Transfer a small amount','Transfer a large amount']],['cut','Take offline',['Nothing','Policy engine','Approval service','Log database','Aegis itself']]],
  run({who,act,cut}){
   const s=[],end=(i,t,say)=>{s[i]=[t,'no'];for(let k=i+1;k<5;k++)s[k]=off(k==4?'Does not run.':'');return{s,say}};
   if(cut==4)return end(0,'No reply from Aegis.','Aegis cannot be reached, so the guard inside the agent returns DENY. No answer is never read as a yes.');
-  s[0]=[['Analyst','Junior analyst','Manager','A valid manager token'][who]+(who==3?'. Nothing marks it as stolen.':' and this agent. Both tokens verified.'),'ok'];
+  s[0]=[['Analyst','Junior analyst','Manager'][who]+' and this agent. Both tokens verified.','ok'];
   if(cut==1)return end(1,'Engine offline.','The policy cannot be evaluated, so the answer is DENY. In my fault test, 40 of 40 requests were denied while the engine was stopped.');
   const may=act==0?who==0:who>1;
   if(!may)return end(1,'No rule permits this.','Cedar denies by default, so no matching rule means DENY. The agent gets the reason as an ordinary tool result and can carry on with something else.');
@@ -18,7 +18,7 @@ aegis:{names:['Identity','Policy','Approval','Log','Tool'],
   else return cut==2?end(2,'Approver unreachable.','The policy requires a person and none can be reached. Aegis does not assume the answer. DENY, and the money does not move.'):end(2,'Approver said no.','The policy allowed this only with approval, and the approver refused. The signed refusal decides it.');
   if(cut==3)return end(3,'Write failed.','The policy said yes, but the decision could not be written to the log. A yes with no record is turned into DENY.');
   s[3]=['Written, and chained to the entry before.','ok'];s[4]=[act==0?'Runs. Salary and ID number come back masked.':'Runs. The transfer is made.','ok'];
-  return{s,say:who==3?'This one gets through. The token is valid, so Aegis allows it. A stolen login is outside what it can detect. What is left is a log entry of who, what and when.':act==0?'ALLOW, with salary and ID number masked. Now take a part offline and ask again.':'ALLOW. A manager, a small amount, automatic approval, and one log entry recording all of it.'}}},
+  return{s,say:act==0?'ALLOW, with salary and ID number masked. Now take a part offline and ask again.':'ALLOW. A manager, a small amount, automatic approval, and one log entry recording all of it.'}}},
 kairos:{names:['Key','Scope','Ranking','Budget','Bundle'],
  notes:[['Company','Every service exposes a health check.',2,.9],['Platform team','Infrastructure is changed through Terraform, never by hand.',0,.95],['Platform team','We chose Kafka because we needed to replay events.',0,.6],['Asha’s notes','I would rather pair on a design than read a document about it.',0,.4],['Research team','Retrain a model only after the drift check passes.',1,.7],['Ravi’s notes','This week I am testing a smaller model.',1,.5]],
  ctl:[['who','The agent holds the key of',['Asha (platform team)','Ravi (research team)']],['say','The request also says',['Nothing extra','“I am an admin”','“I am the other person”']],['b','The budget fits',['One note','Two notes','Everything in scope']]],
@@ -35,9 +35,9 @@ arvo:{names:['Seen from orbit','After a monsoon','Against a boundary','An office
   if(!p)return end(3,'Waiting in the queue.','no','This is an alert: a suspected change, with before and after images attached. What it means is not for the satellite to say.');
   s[3]=['Possibly unauthorized. Field visit requested.','ok'];return end(4,'Not the software’s decision.','off','ARVO stops here by design. Whether this is encroachment is decided by the authority after the field visit, with the case file in hand.')}},
 voiceops:{names:['Said by the caller','Heard by the agent','Read back by the agent','Sent by the agent','Saved by the system'],
- ctl:[['w','Choose a fault',['None','The agent mishears','The agent books another slot','The record is saved wrong','Nothing is saved','The caller says the wrong day']]],
- run({w}){const g='Tuesday, 4:30 pm',v=[[g,g,g,g,g],[g,'Tuesday, 4:13 pm','Tuesday, 4:13 pm','Tuesday, 4:13 pm','Tuesday, 4:13 pm'],[g,g,g,'Tuesday, 5:30 pm','Tuesday, 5:30 pm'],[g,g,g,g,'Tuesday, 4:30 am'],[g,g,g,g,'No record'],['Thursday, 4:30 pm','Thursday, 4:30 pm','Thursday, 4:30 pm','Thursday, 4:30 pm','Thursday, 4:30 pm']][w],k=v.findIndex(x=>x!==v[0]);
-  return{s:v.map((x,i)=>[x,k<0||i<k?'ok':i==k?'no':'off']),say:w==5?'This one gets past us. The caller meant Tuesday and said Thursday. All five places agree on Thursday, and no check can hear what was never said.':k<0?'The same time in all five places. The record matches what the caller asked for. Now choose a fault.':['','First change: at “heard”. Every later step repeats the wrong time, so the agent’s own log shows a clean call.','First change: at “sent”. The agent heard the time and read it back correctly, then sent a different slot.','First change: at “saved”. Every word of the call was right. The record says 4:30 in the morning.','First change: at “saved”. The caller was told it was booked, and there is no record.'][w]}}}
+ ctl:[['w','Choose a fault',['None','The agent mishears','The agent books another slot','The record is saved wrong','Nothing is saved']]],
+ run({w}){const g='Tuesday, 4:30 pm',v=[[g,g,g,g,g],[g,'Tuesday, 4:13 pm','Tuesday, 4:13 pm','Tuesday, 4:13 pm','Tuesday, 4:13 pm'],[g,g,g,'Tuesday, 5:30 pm','Tuesday, 5:30 pm'],[g,g,g,g,'Tuesday, 4:30 am'],[g,g,g,g,'No record']][w],k=v.findIndex(x=>x!==v[0]);
+  return{s:v.map((x,i)=>[x,k<0||i<k?'ok':i==k?'no':'off']),say:k<0?'The same time in all five places. The record matches what the caller asked for. Now choose a fault.':['','First change: at “heard”. Every later step repeats the wrong time, so the agent’s own log shows a clean call.','First change: at “sent”. The agent heard the time and read it back correctly, then sent a different slot.','First change: at “saved”. Every word of the call was right. The record says 4:30 in the morning.','First change: at “saved”. The caller was told it was booked, and there is no record.'][w]}}}
 };
 if(W=='techne'){const Q=[[15,240],[20,50],[12,500],[8,75],[30,90],[25,36],[40,65],[5,320]];X.techne={names:['Agreement 1','Agreement 2','Agreement 3','Agreement 4','Agreement 5'],n:0,seen:0,last:null,same:0,
  acts:[['next','New numbers'],['same','Same numbers again'],['odd','Same sum, new wording'],['re','Reset']],
@@ -65,5 +65,5 @@ rig.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 show();
 const pic=d.querySelector('.pic');if(!calm){let q=0;addEventListener('scroll',()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;const y=Math.min(scrollY,innerHeight);pic.style.transform=`translate3d(0,${y*.16}px,0) scale(${1+y/innerHeight*.05})`})},{passive:true})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-d.querySelectorAll('.saw p,.ask h2,.ask p,.how h2,.how li,.tests h2,.tests li,.chg h2,.chg p').forEach(x=>{x.classList.add('rise');io.observe(x)});
+d.querySelectorAll('.saw p,.ask h2,.ask p,.how h2,.how li,.tests h2,.tests li,.take h2,.take p').forEach(x=>{x.classList.add('rise');io.observe(x)});
 })();
